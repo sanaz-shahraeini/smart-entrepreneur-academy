@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهارت‌های هوش مصنوعی | تربیت مربی کارآفرینی</title>
+<link rel="stylesheet" href="../academy-theme.css">
+<script src="../academy-preferences.js"></script>
+<style>
+a{color:var(--primary);text-underline-offset:4px}
+button{font:inherit;cursor:pointer}
+.hero .meta{border-top:1px solid #ffffff36;margin-top:24px;padding-top:13px;font-size:14px;color:#d0f0ea;display:flex;flex-wrap:wrap;gap:12px 25px}
+.sidebar .note{font-size:11px;color:var(--muted);margin:14px 0 0;padding-top:10px;border-top:1px solid var(--border)}
+.lesson{margin-bottom:20px}
+h2{font-size:24px;color:var(--ink);margin:0 0 17px;line-height:1.5}
+h3{font-size:18px;color:var(--primary);margin:23px 0 9px}
+h4{margin:15px 0 4px}
+p{margin:9px 0 14px}
+ul,ol{padding-right:22px;margin:8px 0 16px}
+li{margin:4px 0}
+.eyebrow{font-size:12px;font-weight:bold;color:var(--primary);margin-bottom:8px}
+.callout{border-right:4px solid var(--primary);background:var(--soft);padding:16px 19px;border-radius:10px;margin:18px 0}
+.callout.warn{background:var(--warning-bg);color:var(--warning-ink);border-color:var(--warning-accent)}
+.callout p:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.tile{border:1px solid var(--border);border-radius:12px;padding:15px;background:var(--bg)}
+.tile strong{display:block;color:var(--primary);margin-bottom:4px}
+.tile p{margin:0;font-size:14px;color:var(--muted)}
+.diagram{display:grid;grid-template-columns:1fr 30px 1.3fr;gap:9px;align-items:center;margin:20px 0;text-align:center}
+.node{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:14px}
+.node strong{display:block;color:var(--primary)}
+.op{font-size:28px;color:var(--primary);font-weight:bold}
+.result{grid-column:1/-1;background:var(--banner);color:#fff;border-radius:12px;padding:11px 15px}
+.result strong{display:block}
+.result span{font-size:13px;color:#c5e8e4}
+.arrow{grid-column:1/-1;color:var(--primary);font-size:22px;line-height:1.2}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+th{background:var(--soft);color:var(--ink);font-weight:bold}
+td,th{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.weights td:first-child{width:53%}
+.weights td:nth-child(2){width:17%;font-weight:bold;white-space:nowrap}
+.bar{height:8px;background:var(--border);border-radius:10px;margin-top:11px;min-width:60px}
+.bar i{display:block;background:var(--primary);height:100%;border-radius:10px}
+.prompt{margin:14px 0 21px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.prompt-head{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--banner);color:white;font-size:13px}
+.copy{border:1px solid #ffffff65;color:#fff;background:#ffffff14;border-radius:7px;padding:3px 11px;font-size:12px;white-space:nowrap}
+.prompt pre{margin:0;padding:16px 18px;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.95}
+.prompt pre.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:13px}
+.steps{counter-reset:work;list-style:none;padding:0;display:grid;gap:10px;margin:16px 0}
+.steps li{counter-increment:work;position:relative;padding:12px 48px 12px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--border);margin:0}
+.steps li:before{content:counter(work);position:absolute;right:12px;top:13px;background:var(--primary);color:var(--on-primary);border-radius:9px;width:26px;height:26px;display:grid;place-items:center;line-height:1;font-family:Arial}
+.steps strong{display:block;color:var(--ink)}
+.tree{font-family:Consolas,monospace;white-space:pre;direction:ltr;text-align:left;background:var(--banner);color:#dff5ee;border-radius:12px;padding:18px;overflow:auto;line-height:1.8}
+.tag{display:inline-block;background:var(--soft);color:var(--primary);border-radius:6px;padding:1px 9px;margin:3px 3px;font-size:12px}
+.checks label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.checks input{accent-color:var(--primary);width:18px;height:18px;flex-shrink:0;margin-top:5px}
+.checks input:checked+span{text-decoration:line-through;color:var(--muted)}
+.progress{height:8px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:9px}
+.progress div{height:100%;width:0;background:var(--primary);transition:width .2s}
+.mini{font-size:13px;color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding:15px 0;text-align:center}
+.hideprint{display:inline-block}
+.lesson:target{border-color:var(--primary)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:17px 0}
+.flow span{padding:8px 12px;border:1px solid var(--border);background:var(--soft);border-radius:8px;color:var(--primary);font-weight:bold;font-size:13px}
+.flow b{color:var(--primary)}
+.quote{font-size:17px;font-weight:bold;color:var(--ink);padding:15px;border-right:4px solid var(--primary);background:var(--soft);border-radius:8px}
+.small{font-size:12px}
+
+@media(max-width:520px){.grid{grid-template-columns:1fr}
+.diagram{grid-template-columns:1fr}
+.diagram .op{line-height:1}
+.hero .meta{gap:7px}
+.tablewrap{margin:12px 0}
+h2{font-size:21px}}
+@media print{@page{size:A4;margin:13mm}
+body{background:white;font-size:10.5pt;line-height:1.7;color:#111}
+.sidebar,.hideprint,.copy{display:none!important}
+.hero{padding:22px;background:#eef5f2!important;color:#16333a!important;border:1px solid #dce7e5;border-radius:12px}
+.hero h1{font-size:26pt}
+.hero p,.hero small,.hero .meta{color:#16333a!important}
+.lesson{padding:10px 0;border:0;border-radius:0;box-shadow:none;margin:0}
+.tile,.callout,.node,.result,.prompt-head,.tree,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.result,.prompt-head,.tree{background:#e8f4f0!important;color:#16333a!important}
+.result span{color:#16333a!important}
+h2,h3,h4{break-after:avoid}
+.tile,.diagram,.callout,tr{break-inside:avoid}
+.prompt pre{font-size:9.5pt;padding:8px}
+.prompt-head{break-after:avoid}
+.tablewrap{overflow:visible}
+.foot{padding:8px}
+.grid{gap:7px}}
+</style>
+</head>
+<body class="resource-page">
+<header class="resource-bar">
+  <a class="resource-brand" href="../index.html#/dashboard">
+    <span class="resource-brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9l11-6 11 6-11 6zM6 12v5q6 5 12 0v-5M22 10v7"/></svg></span>
+    <span>کارآفرین هوشمند<small lang="en" dir="ltr">Smart Entrepreneur Academy</small></span>
+  </a>
+  <a class="resource-home" href="../index.html#/dashboard">بازگشت به داشبورد</a>
+</header>
+<div class="resource-layout">
+<header class="hero resource-hero" id="start">
+<small>جزوه آموزشی دوره تربیت مربی کارآفرینی</small>
+<h1>مهارت‌های هوش مصنوعی<br><em lang="en" dir="ltr">AI Skills</em></h1>
+<p>از پرامپت‌های موردی تا فرایندهای تخصصی قابل استفاده مجدد؛ طراحی جعبه‌ابزار هوشمند برای مربی کارآفرینی.</p>
+<div class="meta"><span>مدرس: ساناز شهرآئینی</span><span>آموزش مفهومی و کارگاه عملی</span><button class="hideprint" onclick="window.print()">چاپ / ذخیره PDF</button></div>
+</header>
+<aside class="sidebar resource-sidebar"><h2>فهرست مطالب</h2><nav aria-label="فهرست مطالب">
+<a href="#concept">۱. مفهوم و کاربرد مهارت</a>
+<a href="#compare">۲. تفاوت Prompt، Skill و Agent</a>
+<a href="#toolbox">۳. جعبه‌ابزار مربی کارآفرینی</a>
+<a href="#structure">۴. ساختار استاندارد Skill</a>
+<a href="#lab1">۵. کارگاه ارزیابی ایده</a>
+<a href="#lab2">۶. کارگاه گزارش جلسه مربیگری</a>
+<a href="#usage">۷. ساخت و استفاده از مهارت</a>
+<a href="#exercise">۸. تمرین عملی و کنترل کیفیت</a>
+<a href="#summary">۹. جمع‌بندی و منابع</a>
+</nav><div class="note">فایل تک‌صفحه‌ای و قابل مطالعه بدون اینترنت؛ لینک منابع برای مشاهده آنلاین در دسترس است.</div></aside>
+<main>
+
+<section class="lesson" id="concept">
+<div class="eyebrow">مبانی</div><h2>۱. مهارت (Skill) چیست؟</h2>
+<p>در ابزارهای هوش مصنوعی، مهارت به مجموعه‌ای از دستورالعمل‌ها، فرایندها، قواعد و منابع گفته می‌شود که برای انجام یک فعالیت مشخص و تکرارشونده طراحی شده‌اند. هدف آن، ایجاد خروجی منسجم‌تر در دفعات مختلف انجام یک کار است.</p>
+<p>فرض کنید یک دستیار جدید استخدام کرده‌اید. او توانایی‌های عمومی زیادی دارد، اما هنوز با روش نیازسنجی، تحلیل بازار و گزارش‌نویسی شما آشنا نیست. با ارائه یک دستورالعمل تخصصی و قابل استفاده مجدد، روش کاری خود را در اختیار او قرار می‌دهید.</p>
+<div class="diagram"><div class="node"><strong>مدل هوش مصنوعی</strong><span>توانایی‌های عمومی و پردازش اطلاعات</span></div><div class="op">+</div><div class="node"><strong>Skill تخصصی</strong><span>دستورالعمل، مراحل، قواعد، منابع و قالب خروجی</span></div><div class="arrow">↓</div><div class="result"><strong>دستیار مجهز به مهارت تخصصی</strong><span>اجرای یک روش مشخص در سناریوهای مختلف</span></div></div>
+<div class="callout"><strong>نکته کلیدی:</strong> مهارت به معنای آموزش مجدد مدل یا تضمین درستی خروجی نیست؛ بلکه روش کار و دانش اجرایی موردنیاز را در زمان انجام فعالیت در اختیار مدل قرار می‌دهد.</div>
+<h3>ویژگی‌های یک مهارت مناسب</h3>
+<div class="grid"><div class="tile"><strong>هدف مشخص</strong><p>برای یک فعالیت یا خانواده‌ای از فعالیت‌های مشابه طراحی می‌شود.</p></div><div class="tile"><strong>قابلیت استفاده مجدد</strong><p>با ورودی‌های مختلف و بدون بازنویسی کامل دستورالعمل اجرا می‌شود.</p></div><div class="tile"><strong>فرایند استاندارد</strong><p>مراحل و ترتیب عملیات را روشن می‌کند.</p></div><div class="tile"><strong>خروجی قابل ارزیابی</strong><p>ساختار و معیارهای کنترل کیفیت خروجی را تعریف می‌کند.</p></div></div>
+</section>
+<section class="lesson" id="compare"><h2>۲. تفاوت پرامپت، مهارت و عامل هوشمند</h2>
+<div class="tablewrap"><table><thead><tr><th>مفهوم</th><th>پرامپت (Prompt)</th><th>مهارت (Skill)</th><th>عامل هوشمند (Agent)</th></tr></thead><tbody><tr><td>تعریف</td><td>درخواست انجام یک کار</td><td>روش تخصصی قابل استفاده مجدد</td><td>سیستمی که برای پیشبرد یک هدف از مدل و امکانات خود استفاده می‌کند</td></tr><tr><td>سؤال محوری</td><td>چه کاری انجام بده؟</td><td>چگونه انجام بده؟</td><td>چگونه به هدف برسیم؟</td></tr><tr><td>مثال</td><td>این ایده را تحلیل کن.</td><td>طبق معیارهای مشخص ایده را ارزیابی کن.</td><td>تحقیق، ارزیابی و گزارش‌دهی را پیش ببر.</td></tr><tr><td>کاربرد</td><td>انجام فعالیت موردی</td><td>استانداردسازی کار تکراری</td><td>پیشبرد فعالیت‌های چندمرحله‌ای</td></tr></tbody></table></div>
+<div class="callout"><strong>تفاوت مهم:</strong> یک پرامپت نیز می‌تواند مفصل و قابل استفاده مجدد باشد. مزیت Skill در بسته‌بندی منظم روش کار و منابع و امکان فراخوانی آن در محیط‌های سازگار است. Agent لزوماً مستقل یا بی‌نیاز از نظارت انسانی نیست.</div>
+</section>
+<section class="lesson" id="toolbox"><h2>۳. جعبه‌ابزار هوشمند مربی کارآفرینی</h2>
+<p>مربی می‌تواند برای مراحل مختلف همراهی با کارآفرین، مجموعه‌ای از مهارت‌های تخصصی طراحی و نگهداری کند.</p>
+<div class="grid">
+<div class="tile"><strong>نیازسنجی کارآفرین</strong><p>شناخت تجربه، توانمندی‌ها، اهداف و محدودیت‌ها.</p></div>
+<div class="tile"><strong>ارزیابی ایده کسب‌وکار</strong><p>بررسی تقاضا، تناسب با منابع و فرضیات نیازمند آزمون.</p></div>
+<div class="tile"><strong>تحقیقات بازار</strong><p>شناسایی مشتریان، رقبا و داده‌های موردنیاز.</p></div>
+<div class="tile"><strong>تدوین مدل کسب‌وکار</strong><p>ساخت و بازبینی بوم مدل کسب‌وکار.</p></div>
+<div class="tile"><strong>بازاریابی و تولید محتوا</strong><p>طراحی پیام‌ها و کمپین‌ها براساس هویت برند.</p></div>
+<div class="tile"><strong>برنامه‌ریزی اجرایی</strong><p>تبدیل اهداف به اقدام، مسئول، مهلت و خروجی.</p></div>
+<div class="tile"><strong>گزارش‌نویسی جلسات</strong><p>تبدیل یادداشت خام به گزارش ساختاریافته.</p></div>
+<div class="tile"><strong>پایش عملکرد کسب‌وکار</strong><p>بررسی شاخص‌های عملکرد و اقدامات اصلاحی.</p></div>
+</div>
+<div class="flow"><span>شناخت</span><b>←</b><span>اعتبارسنجی</span><b>←</b><span>طراحی</span><b>←</b><span>اجرا</span><b>←</b><span>پایش</span></div>
+</section>
+<section class="lesson" id="structure"><h2>۴. ساختار استاندارد یک مهارت</h2>
+<p>در استاندارد باز <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills</a>، یک مهارت در قالب پوشه‌ای سازمان‌دهی می‌شود که فایل اصلی آن <bdi>SKILL.md</bdi> است. منابع تکمیلی در صورت نیاز افزوده می‌شوند.</p>
+<div class="tree">business-idea-evaluator/
+├── SKILL.md
+├── references/      (optional)
+├── assets/          (optional)
+└── scripts/         (optional)</div>
+<div class="tablewrap"><table><thead><tr><th>جزء</th><th>کاربرد</th></tr></thead><tbody><tr><td><bdi>SKILL.md</bdi> — ضروری</td><td>نام، توضیح کاربرد و دستورالعمل انجام کار</td></tr><tr><td><bdi>references/</bdi></td><td>چارچوب‌ها، استانداردها و منابع تخصصی</td></tr><tr><td><bdi>assets/</bdi></td><td>فرم‌ها و قالب‌های خروجی</td></tr><tr><td><bdi>scripts/</bdi></td><td>در صورت نیاز، کدهای محاسباتی یا پردازشی</td></tr></tbody></table></div>
+<h3>اجزای محتوایی فایل اصلی</h3>
+<div class="grid"><div class="tile"><strong>نام و شرح کاربرد</strong><p>مهارت چه کاری انجام می‌دهد و چه زمانی مناسب است؟</p></div><div class="tile"><strong>ورودی‌ها</strong><p>چه داده‌هایی ضروری‌اند و اطلاعات ناقص چگونه دریافت می‌شوند؟</p></div><div class="tile"><strong>مراحل اجرا</strong><p>فعالیت به چه ترتیب و با چه رویه‌ای انجام می‌شود؟</p></div><div class="tile"><strong>قواعد و خروجی</strong><p>محدودیت‌ها، قالب خروجی و کنترل کیفیت چیست؟</p></div></div>
+<div class="callout">برای شروع، یک فایل SKILL.md کافی است؛ ساخت مهارت ساده به برنامه‌نویسی نیاز ندارد. فایل دارای بخش آغازین YAML شامل <bdi>name</bdi> و <bdi>description</bdi> و سپس دستورالعمل Markdown است.</div>
+</section>
+<section class="lesson" id="lab1"><div class="eyebrow">کارگاه عملی اول</div><h2>۵. طراحی مهارت ارزیابی ایده کسب‌وکار</h2>
+<div class="callout"><strong>سناریو:</strong> یک کارآفرین قصد راه‌اندازی کسب‌وکار خانگی تولید و فروش میوه خشک در مشهد را دارد و برای بررسی ایده خود به مربی مراجعه کرده است.</div>
+<h3>گام اول — اجرای یک پرامپت معمولی</h3>
+<div class="prompt"><div class="prompt-head"><span>پرامپت اولیه</span><button class="copy" type="button">کپی متن</button></div><pre>ایده کسب‌وکار خانگی تولید و فروش میوه خشک در مشهد را ارزیابی کن.</pre></div>
+<p>خروجی را بررسی کنید: آیا اطلاعات اولیه کارآفرین دریافت شده؟ آیا معیارهای ارزیابی روشن‌اند؟ آیا خروجی برای مقایسه ایده‌های مختلف مناسب است؟</p>
+<h3>گام دوم — تعریف معیارهای تخصصی</h3>
+<div class="tablewrap"><table class="weights"><thead><tr><th>معیار</th><th>وزن</th><th>سهم از ۱۰۰</th></tr></thead><tbody>
+<tr><td>نیاز و تقاضای بازار</td><td>۲۰٪</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+<tr><td>دسترسی به مشتریان</td><td>۱۵٪</td><td><div class="bar"><i style="width:75%"></i></div></td></tr>
+<tr><td>تناسب با توانمندی کارآفرین</td><td>۱۵٪</td><td><div class="bar"><i style="width:75%"></i></div></td></tr>
+<tr><td>امکان تأمین منابع اولیه</td><td>۱۵٪</td><td><div class="bar"><i style="width:75%"></i></div></td></tr>
+<tr><td>ظرفیت سودآوری</td><td>۱۵٪</td><td><div class="bar"><i style="width:75%"></i></div></td></tr>
+<tr><td>مزیت رقابتی</td><td>۱۰٪</td><td><div class="bar"><i style="width:50%"></i></div></td></tr>
+<tr><td>امکان مدیریت ریسک</td><td>۱۰٪</td><td><div class="bar"><i style="width:50%"></i></div></td></tr>
+<tr><td colspan="3"><strong>مجموع وزن‌ها: ۱۰۰٪</strong> <span class="mini">طول میله‌ها نسبت به بیشترین وزن (۲۰٪) است.</span></td></tr></tbody></table></div>
+<p class="mini">وزن‌ها صرفاً نمونه پیشنهادی آموزشی هستند؛ استاندارد رسمی یا تضمین موفقیت کسب‌وکار نیستند.</p>
+<div class="callout"><b>محاسبه:</b> امتیاز وزنی هر معیار = (امتیاز از ۱۰ ÷ ۱۰) × وزن معیار. مثلاً امتیاز ۷ برای معیار با وزن ۲۰، برابر با ۱۴ امتیاز از ۱۰۰ است. فقط در صورت کافی بودن شواهد تمام معیارها، امتیاز کل را گزارش کنید.</div>
+<h3>گام سوم — درخواست ساخت مهارت</h3>
+<div class="prompt"><div class="prompt-head"><span>پرامپت ساخت مهارت ارزیابی ایده</span><button class="copy" type="button">کپی متن</button></div><pre>یک مهارت قابل استفاده مجدد با نام business-idea-evaluator برای مربی کارآفرینی طراحی کن.
+
+هدف: ارزیابی ساختاریافته ایده‌های کسب‌وکار کوچک، خانگی و نوپا.
+
+مراحل:
+۱. اطلاعات ایده، سرمایه، توانمندی‌ها، موقعیت جغرافیایی، منابع و مشتری هدف را دریافت کن.
+۲. اگر اطلاعات کافی نیست، سؤال تکمیلی بپرس.
+۳. ایده را براساس معیارهای زیر بررسی کن:
+- نیاز بازار: ۲۰٪
+- دسترسی به مشتریان: ۱۵٪
+- توانمندی کارآفرین: ۱۵٪
+- امکان تأمین منابع اولیه: ۱۵٪
+- ظرفیت سودآوری: ۱۵٪
+- مزیت رقابتی: ۱۰٪
+- امکان مدیریت ریسک: ۱۰٪
+۴. در صورت وجود شواهد کافی، به هر معیار از صفر تا ۱۰ امتیاز بده. امتیاز وزنی را از حاصل‌ضرب امتیاز معیار در وزن و تقسیم بر ۱۰ محاسبه کن. امتیاز کل فقط با تکمیل همه معیارها محاسبه شود.
+۵. نقاط قوت، نقاط ضعف، فرصت‌ها و ریسک‌ها را مشخص کن.
+۶. سه آزمایش کم‌هزینه برای اعتبارسنجی ایده پیشنهاد بده.
+۷. اقدامات پیشنهادی مربی را در قالب برنامه ۳۰ روزه تدوین کن.
+
+قواعد:
+- داده‌های ناموجود را جعل نکن.
+- واقعیت تأییدشده را از فرضیه جدا کن.
+- بدون شواهد کافی امتیاز قطعی نده.
+- شرایط اقتصادی، فرهنگی و جغرافیایی مرتبط را در نظر بگیر.
+- تصمیم نهایی را به مربی و کارآفرین واگذار کن.
+
+خروجی: خلاصه، جدول ارزیابی، ریسک‌ها، فرضیات نیازمند بررسی، سه آزمون اعتبارسنجی و برنامه عملیاتی.
+
+مهارت را با ساختار استاندارد SKILL.md آماده کن.</pre></div>
+<h3>گام چهارم — نمونه واقعی محتوای فایل SKILL.md</h3>
+<div class="prompt"><div class="prompt-head"><span>نمونه فایل SKILL.md (قابل توسعه)</span><button class="copy" type="button">کپی متن</button></div><pre>---
+name: business-idea-evaluator
+description: ارزیابی ساختاریافته ایده کسب‌وکار کوچک یا خانگی با معیارهای وزنی و طراحی آزمون اعتبارسنجی؛ هنگام درخواست تحلیل و ارزیابی ایده استفاده شود.
+---
+
+# ارزیابی ایده کسب‌وکار
+
+## ورودی
+ایده، موقعیت جغرافیایی، توانمندی‌ها، سرمایه، منابع، مشتری هدف و شواهد بازار.
+
+## فرایند
+1. اطلاعات موجود و اطلاعات نامشخص را تفکیک کن.
+2. برای خلأهای مؤثر پرسش تکمیلی مطرح کن.
+3. معیارها را با وزن‌های زیر بررسی کن:
+   - تقاضای بازار: 20
+   - دسترسی به مشتری: 15
+   - تناسب توانمندی: 15
+   - تأمین منابع: 15
+   - ظرفیت سودآوری: 15
+   - مزیت رقابتی: 10
+   - مدیریت ریسک: 10
+4. فقط با وجود شواهد کافی، به معیار از 0 تا 10 امتیاز بده. امتیاز وزنی = امتیاز × وزن ÷ 10.
+5. اگر معیاری نامشخص است، امتیاز کل را نامشخص اعلام کن.
+6. سه آزمون کم‌هزینه با شاخص موفقیت پیشنهاد بده.
+7. برنامه 30 روزه را با اقدام، مسئول، مهلت و خروجی تنظیم کن.
+
+## قالب خروجی
+- خلاصه و اطلاعات نامشخص
+- جدول معیار، وزن، شواهد، امتیاز و امتیاز وزنی
+- نقاط قوت، ضعف، فرصت و ریسک
+- فرضیات و آزمایش‌های اعتبارسنجی
+- برنامه اجرایی
+
+## کنترل کیفیت
+آمار و شواهد را جعل نکن؛ فرضیات را برچسب بزن. نتیجه را جایگزین تصمیم انسانی نکن.</pre></div>
+<h3>گام پنجم — آزمایش مهارت با سه ایده</h3>
+<div class="grid"><div class="tile"><strong>تولید میوه خشک</strong><p>فروش بسته‌های میوه خشک به مشتریان محلی.</p></div><div class="tile"><strong>شمع دست‌ساز</strong><p>تولید شمع تزئینی و فروش اینترنتی.</p></div><div class="tile"><strong>کیک و شیرینی خانگی</strong><p>پذیرش سفارش کیک و فروش محصولات سفارشی.</p></div><div class="tile"><strong>معیار مقایسه</strong><p>ساختار خروجی، سؤال‌های تکمیلی، شواهد، منطق امتیازدهی و کاربردپذیری.</p></div></div>
+<div class="prompt"><div class="prompt-head"><span>نمونه درخواست اجرای مهارت</span><button class="copy" type="button">کپی متن</button></div><pre>با استفاده از مهارت business-idea-evaluator، ایده کسب‌وکار خانگی تولید شمع دست‌ساز را بررسی کن. کارآفرین تجربه ساخت شمع دارد و قصد فروش آنلاین دارد. هنوز اطلاعات قابل استناد درباره اندازه بازار، هزینه و قیمت‌گذاری در دسترس نیست. ابتدا سؤال‌های تکمیلی ضروری را مطرح کن.</pre></div>
+<p>در هر آزمایش، ورودی‌ها تغییر می‌کنند، اما روش کار و ساختار ارزیابی ثابت می‌ماند. یک خروجی مطلوب باید کمبود اطلاعات را مشخص کند؛ نه اینکه از روی فرضیات، امتیاز یا سودآوری قطعی بسازد.</p>
+</section>
+<section class="lesson" id="lab2"><div class="eyebrow">کارگاه عملی دوم</div><h2>۶. تبدیل یادداشت جلسه مربیگری به گزارش حرفه‌ای</h2>
+<div class="callout"><strong>سناریو:</strong> مربی پس از جلسات متعدد، یادداشت‌های پراکنده دارد و می‌خواهد همه گزارش‌ها از یک قالب مشترک تبعیت کنند.</div>
+<h3>گام اول — ورودی نمونه</h3>
+<div class="prompt"><div class="prompt-head"><span>یادداشت خام جلسه</span><button type="button" class="copy">کپی متن</button></div><pre>جلسه دوم با خانم احمدی برگزار شد. در زمینه تولید شمع فعالیت می‌کند. صفحه اینستاگرام دارد، اما فروش پایین است. تصاویر محصولات کیفیت مناسبی ندارند. قرار شد تا هفته آینده اطلاعات سه رقیب را جمع‌آوری کند و از پنج محصول عکس جدید تهیه کند. جلسه بعدی هفته آینده برگزار خواهد شد.</pre></div>
+<h3>گام دوم — طراحی مهارت</h3>
+<div class="prompt"><div class="prompt-head"><span>پرامپت ساخت مهارت گزارش جلسات</span><button class="copy" type="button">کپی متن</button></div><pre>یک Skill با نام mentoring-session-reporter طراحی کن که یادداشت‌های خام جلسات مربیگری کارآفرینی را به گزارش حرفه‌ای تبدیل کند.
+
+گزارش شامل موارد زیر باشد:
+- مشخصات جلسه
+- وضعیت فعلی کسب‌وکار
+- مسائل و چالش‌های شناسایی‌شده
+- موضوعات بررسی‌شده
+- تصمیمات جلسه
+- اقدامات مورد توافق
+- مسئول و مهلت هر اقدام
+- شاخص ارزیابی اقدام
+- پیشنهاد دستور جلسه بعد
+
+اقدامات را در قالب جدول ارائه بده. داده‌های نامشخص را با عبارت «نیازمند تکمیل» مشخص کن. تصمیمات ثبت‌شده را از پیشنهادهای جدید جدا کن و هیچ اطلاعات یا نتیجه‌ای را که در یادداشت بیان نشده است، به‌عنوان واقعیت اضافه نکن.
+
+لحن رسمی، مختصر و فارسی باشد. خروجی به شکل مناسب ثبت در پرونده کارآفرین و با ساختار استاندارد SKILL.md تنظیم شود.</pre></div>
+<h3>گام سوم — نمونه خروجی مورد انتظار</h3>
+<p><strong>جلسه:</strong> دوم | <strong>کارآفرین:</strong> خانم احمدی | <strong>حوزه فعالیت:</strong> تولید شمع</p>
+<p><strong>تاریخ جلسه:</strong> نیازمند تکمیل</p><p><strong>وضعیت:</strong> صفحه اینستاگرام فعال است، اما فروش پایین گزارش شده است. کیفیت تصاویر محصولات مطلوب نیست.</p>
+<div class="tablewrap"><table><thead><tr><th>اقدام مورد توافق</th><th>مسئول</th><th>مهلت</th><th>شاخص تکمیل</th></tr></thead><tbody><tr><td>جمع‌آوری اطلاعات رقبا</td><td>کارآفرین</td><td>تا هفته آینده</td><td>اطلاعات ۳ رقیب</td></tr><tr><td>تهیه تصاویر جدید</td><td>کارآفرین</td><td>تا هفته آینده</td><td>تصاویر ۵ محصول</td></tr></tbody></table></div>
+<p><strong>پیشنهاد دستور جلسه بعد (جدید):</strong> بررسی نتایج تحلیل رقبا و کیفیت تصاویر تهیه‌شده.</p>
+<p class="mini">این نمونه خروجی آموزشی است، نه نتیجه اجرای واقعی ابزار. معیارهای پیشنهادی یا نتیجه‌گیری‌های جدید باید به‌طور مشخص برچسب‌گذاری شوند.</p>
+</section>
+<section class="lesson" id="usage"><h2>۷. ساخت و استفاده از مهارت در ابزارهای هوش مصنوعی</h2>
+<p>در محیط‌های سازگار با Skills، مهارت پس از ایجاد یا نصب می‌تواند براساس شرح کاربرد خود فراخوانی شود. جزئیات نصب و فعال‌سازی در هر ابزار متفاوت است.</p>
+<h3>در ChatGPT (در صورت دسترسی به قابلیت Skills)</h3>
+<ol class="steps"><li><strong>ورود به بخش مهارت‌ها</strong>در حساب‌های واجد شرایط، از بخش Plugins وارد زبانه Skills شوید.</li><li><strong>ایجاد مهارت</strong>مسیر Add و سپس Create with chat را انتخاب کنید؛ یا از ویرایشگر یا بارگذاری فایل استفاده کنید.</li><li><strong>تعریف دستورالعمل</strong>هدف، ورودی‌ها، مراحل اجرا و قواعد را مشخص کنید.</li><li><strong>بازبینی و نصب</strong>محتوای مهارت را کنترل و در صورت امکان نصب کنید.</li><li><strong>آزمایش در یک درخواست جدید</strong>یک کار نمونه ارائه دهید و کیفیت خروجی را بررسی کنید.</li></ol>
+<div class="callout warn"><strong>محدودیت دسترسی:</strong> طبق مستندات رسمی فعلی OpenAI، Skills برای کاربران واجد شرایط حساب‌های Business، Enterprise، Healthcare و Edu، متناسب با تنظیمات و عرضه محصول ارائه می‌شود. در حساب‌های دیگر نباید وجود آن را مفروض دانست.</div>
+<h3>روش جایگزین در صورت نبود قابلیت نصب Skill</h3>
+<ol><li>متن فایل SKILL.md را تولید و ذخیره کنید.</li><li>در گفت‌وگوی جدید، آن را بارگذاری کنید یا متن دستورالعمل را وارد کنید.</li><li>از مدل بخواهید فعالیت را طبق دستورالعمل انجام دهد.</li><li>خروجی را با معیارهای کنترل کیفیت بررسی کنید.</li></ol>
+<p>این روش، شبیه‌سازی استفاده مجدد از دستورالعمل است و معادل نصب یا فراخوانی خودکار یک Skill نیست. برای تمرین آموزشی، همین روش کافی است.</p>
+</section>
+<section class="lesson" id="exercise"><h2>۸. تمرین عملی: ساخت جعبه‌ابزار هوشمند مربی</h2>
+<p>یکی از موضوعات زیر را انتخاب کنید و یک مهارت تخصصی قابل استفاده مجدد طراحی کنید.</p>
+<div class="tablewrap"><table><thead><tr><th>موضوع مهارت</th><th>خروجی پیشنهادی</th></tr></thead><tbody><tr><td>نیازسنجی کارآفرین</td><td>فرم مصاحبه و خلاصه نیازها</td></tr><tr><td>تحلیل بازار و رقبا</td><td>جدول رقبا و اطلاعات نیازمند تحقیق</td></tr><tr><td>تدوین مدل کسب‌وکار</td><td>بوم مدل کسب‌وکار و فرضیات اصلی</td></tr><tr><td>طراحی کمپین بازاریابی</td><td>برنامه انتشار محتوا و شاخص‌های ارزیابی</td></tr><tr><td>پایش پیشرفت مربیگری</td><td>گزارش وضعیت، اقدامات و مهلت‌ها</td></tr></tbody></table></div>
+<h3>چک‌لیست تحویل تمرین</h3>
+<div class="checks" id="checklist">
+<label><input type="checkbox"><span>نام، هدف و شرایط استفاده از مهارت مشخص شده است.</span></label>
+<label><input type="checkbox"><span>اطلاعات ورودی و نحوه برخورد با اطلاعات ناقص تعریف شده است.</span></label>
+<label><input type="checkbox"><span>مراحل انجام کار به صورت دقیق و منظم نوشته شده‌اند.</span></label>
+<label><input type="checkbox"><span>قواعد و محدودیت‌های اخلاقی و حرفه‌ای مشخص شده‌اند.</span></label>
+<label><input type="checkbox"><span>قالب خروجی استاندارد و قابل بررسی تعریف شده است.</span></label>
+<label><input type="checkbox"><span>مهارت با حداقل دو سناریوی متفاوت آزمایش شده است.</span></label>
+<label><input type="checkbox"><span>خروجی آزمایشی بررسی و دستورالعمل در صورت نیاز اصلاح شده است.</span></label>
+</div><div class="progress"><div id="progressBar"></div></div><p class="mini" id="progressText" aria-live="polite">۰ از ۷ مورد تکمیل شده</p>
+<h3>اصول کنترل کیفیت و استفاده مسئولانه</h3>
+<ul><li>اطلاعات شخصی و محرمانه کارآفرینان را بدون مجوز وارد سیستم نکنید؛ برای تمرین از داده ساختگی یا ناشناس‌شده استفاده کنید.</li><li>داده‌های مالی، ادعاهای بازار، قوانین و منابع را به‌خصوص در تصمیم‌های مهم راستی‌آزمایی کنید.</li><li>مهارت‌های دریافتی از منابع ناشناس و اسکریپت‌های همراه را پیش از نصب بررسی کنید.</li><li>خروجی‌های ناقص را با آزمون‌های نمونه شناسایی و نسخه مهارت را اصلاح کنید.</li><li>نقش مربی در قضاوت، همدلی و تصمیم‌سازی را حفظ کنید.</li></ul>
+</section>
+<section class="lesson" id="summary"><h2>۹. جمع‌بندی و منابع</h2>
+<p class="quote">با Skills می‌توان بخشی از تجربه و روش کاری مربی را به دستورالعملی ساختاریافته، قابل توسعه، قابل اشتراک و قابل استفاده مجدد تبدیل کرد.</p>
+<ul><li>مهارت‌ها به کاهش بازنویسی دستورالعمل‌های تکراری کمک می‌کنند.</li><li>قالب ثابت و معیارهای کنترل کیفیت، مقایسه خروجی‌ها را آسان‌تر می‌کنند.</li><li>کیفیت مهارت به روش طراحی، اطلاعات ورودی، توانایی ابزار و بازبینی انسانی وابسته است.</li></ul>
+<h3>منابع رسمی برای مطالعه بیشتر</h3>
+<ul><li><a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills — مشخصات استاندارد مهارت‌ها</a></li><li><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">OpenAI Help Center — Skills in ChatGPT</a></li></ul>
+<p class="mini">جزئیات قابلیت و دسترسی سرویس‌ها ممکن است تغییر کند. پیش از استفاده در محیط واقعی، مستندات فعلی ابزار را بررسی کنید.</p>
+</section>
+<footer class="foot">دوره تربیت مربی کارآفرینی | مهارت‌های هوش مصنوعی | ساناز شهرآئینی</footer>
+</main>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{
+const pre=button.closest('.prompt').querySelector('pre'); const val=pre.textContent;
+try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(val);}else{const t=document.createElement('textarea');t.value=val;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy');}button.textContent='کپی شد';}
+catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);button.textContent='متن انتخاب شد؛ کپی کنید';}
+setTimeout(()=>button.textContent='کپی متن',2500);
+}));
+const inputs=[...document.querySelectorAll('#checklist input')];const fa=n=>n.toLocaleString('fa-IR');
+function update(){const n=inputs.filter(i=>i.checked).length;document.getElementById('progressBar').style.width=(n/inputs.length*100)+'%';document.getElementById('progressText').textContent=fa(n)+' از '+fa(inputs.length)+' مورد تکمیل شده';}
+inputs.forEach(i=>i.addEventListener('change',update));update();
+</script>
+</body></html>
