@@ -175,6 +175,12 @@ const resources=[
   {icon:'content',title:'تولید محتوا با هوش مصنوعی',href:'source/AI-Business-Content-Workshop-fa.html'},
   {icon:'skills',title:'مهارت‌های هوش مصنوعی',href:'source/AI-Skills-Entrepreneurship-Coaching-fa.html'}
 ]
+const contentChapter={
+  n:chapters.length+1,
+  title:'تولید محتوا با هوش مصنوعی برای مبتدیان',
+  desc:'از ایده تا تولید متن، تصویر، صوت و ویدئو برای معرفی کسب‌وکار، با مثال‌های فارسی و تمرین‌های گام‌به‌گام.',
+  href:'source/AI-Content-Creation-Beginners-fa.html'
+}
 const short=['مبانی و مهندسی پرامپت','فرصت‌یابی و بازار','مدل کسب‌وکار','بازاریابی و فروش','دستیار مربیگری']
 const parts=chapters.flatMap(c=>c.parts.map(p=>Object.assign(p,{n:c.n,key:c.n+'/'+p.id}))),prompts=[]
 const noteTargets=[...chapters.map(c=>({key:String(c.n),title:c.title,n:c.n})),...parts]
@@ -214,17 +220,22 @@ document.documentElement.classList.toggle('dark',state.dark);document.documentEl
 document.title=(routes[route]||chapter?.title||'دوره')+' | کارآفرین هوشمند'
 document.body.classList.toggle('fold',state.fold)
 const resourceLinks=resources.map(({icon: symbol,title,href})=>`<div class="menurow"><a href="${href}">${icon(symbol)}${title}</a></div>`).join('')
-rail.innerHTML=link('dashboard',`<b>${icon('cap')}</b><div>کارآفرین هوشمند<small>Smart Entrepreneur Academy</small></div>`,'brand')+'<nav>'+Object.entries(routes).map(([k,t],i)=>(i===2?'<hr>':i===10?'<hr>':'')+`<div class="menurow">${link(k,icon(k)+t,k===route?'active':'')}${i===1?tiny('sub','down','فهرست فصل‌ها'):''}</div>`+(i===1?'<div id="sub">'+chapters.map(({n,parts})=>link('chapter/'+n,`<span>${fa(n)}. ${short[n-1]}</span><small>${pct(parts)==100?'✓':fa(pct(parts))+'٪'}</small>`,chapter?.n===n?'active':'')).join('')+'</div>':'' )+(k==='workshops'?resourceLinks:'')).join('')+'</nav>'
+rail.innerHTML=link('dashboard',`<b>${icon('cap')}</b><div>کارآفرین هوشمند<small>Smart Entrepreneur Academy</small></div>`,'brand')+'<nav>'+Object.entries(routes).map(([k,t],i)=>(i===2?'<hr>':i===10?'<hr>':'')+`<div class="menurow">${link(k,icon(k)+t,k===route?'active':'')}${i===1?tiny('sub','down','فهرست فصل‌ها'):''}</div>`+(i===1?'<div id="sub">'+chapters.map(({n,parts})=>link('chapter/'+n,`<span>${fa(n)}. ${short[n-1]}</span><small>${pct(parts)==100?'✓':fa(pct(parts))+'٪'}</small>`,chapter?.n===n?'active':'')).join('')+contentChapterLink(fa(contentChapter.n)+'. '+contentChapter.title)+'</div>':'' )+(k==='workshops'?resourceLinks:'')).join('')+'</nav>'
 all('a.active',rail).forEach(a=>a.setAttribute('aria-current','page'))
-$('#bar').innerHTML=tiny('menu','menu','منو')+`<strong>${route==='chapter'?'فصل '+fa(chapter.n):routes[route]}${chapter?' / '+short[chapter.n-1]:''}</strong>`+btn('search',icon('search')+'<span>جست‌وجو در دوره...</span><kbd>Ctrl K</kbd>','search')+tiny('theme','moon','تغییر پوسته')+btn('size','Aa','size')+link('notes',icon('notes')+'<span class="sr">یادداشت‌ها</span>','quick')+link(resume(),go()+icon('arrow'),'primary resume')
+$('#bar').innerHTML=tiny('menu','menu','منو')+(route==='dashboard'?'':`<a class="academy-home" href="#/dashboard" aria-label="صفحهٔ اصلی"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3z M9 20v-6h6v6"/></svg><span>صفحهٔ اصلی</span></a>`)+`<strong>${route==='chapter'?'فصل '+fa(chapter.n):routes[route]}${chapter?' / '+short[chapter.n-1]:''}</strong>`+btn('search',icon('search')+'<span>جست‌وجو در دوره...</span><kbd>Ctrl K</kbd>','search')+tiny('theme','moon','تغییر پوسته')+btn('size','Aa','size')+link('notes',icon('notes')+'<span class="sr">یادداشت‌ها</span>','quick')+link(resume(),go()+icon('arrow'),'primary resume')
 $('#bottom').innerHTML=['dashboard','chapters','prompts'].map((k,i)=>link(k,icon(k)+['خانه','فصل‌ها','پرامپت‌ها'][i])).join('')+btn('menu',icon('menu')+'سایر')
 }
 const pic=c=>c.img.replace(/@AS(\d+)@/g,(_,i)=>images[i])
+const contentChapterLink=text=>`<a href="${contentChapter.href}">${text}</a>`
+function contentChapterCard(){
+const {n,title,desc}=contentChapter
+return `<article class="course"><div>${pic(chapters[3])}<b>فصل ${fa(n)}</b></div><section><small>جزوه مقدماتی</small><h3>${contentChapterLink(title)}</h3><p>${desc}</p><div class="actions">${contentChapterLink('مطالعه فصل '+icon('arrow'))}</div></section></article>`
+}
 function roadmap(){return `<div class="row"><h2>مسیر یادگیری</h2>${route==='dashboard'?link('chapters','همه فصل‌ها '+icon('arrow')):btn('all','چاپ همه فصل‌ها')}</div><div class="grid">`+chapters.map(c=>{
 let v=pct(c.parts),n=c.n
-return `<article class="course"><div>${pic(c)}<b>فصل ${fa(n)}</b></div><section><small>${icon('time')} ۲ ساعت مطالعه　 ${icon('chapters')} ${fa(c.parts.length)} مبحث</small><h3>${link('chapter/'+n,c.title)}</h3><p>${c.desc}</p>${meter(v)}<div class="row"><small>${v===100?'تکمیل شده':state.visited[n]?'در حال مطالعه':'شروع نشده'} · ${fa(v)}٪</small>${link('chapter/'+(state.last.startsWith(n+'/')?state.last:n),(state.visited[n]?'ادامه':'شروع')+icon('arrow'))}</div></section></article>`}).join('')+'</div>'}
+return `<article class="course"><div>${pic(c)}<b>فصل ${fa(n)}</b></div><section><small>${icon('time')} ۲ ساعت مطالعه　 ${icon('chapters')} ${fa(c.parts.length)} مبحث</small><h3>${link('chapter/'+n,c.title)}</h3><p>${c.desc}</p>${meter(v)}<div class="row"><small>${v===100?'تکمیل شده':state.visited[n]?'در حال مطالعه':'شروع نشده'} · ${fa(v)}٪</small>${link('chapter/'+(state.last.startsWith(n+'/')?state.last:n),(state.visited[n]?'ادامه':'شروع')+icon('arrow'))}</div></section></article>`}).join('')+contentChapterCard()+'</div>'}
 function dashboard(){
-const scores=Object.values(state.scores),stats=[['chapters',5,'فصل آموزشی'],['done',chapters.filter(c=>pct(c.parts)===100).length,'فصل تکمیل‌شده'],['chart',pct(parts)+'٪','پیشرفت دوره'],['assessments',parts.filter(p=>work.includes(p.key)&&state.read[p.key+'!']).length,'تمرین انجام‌شده'],['cap',scores.length?Math.round(scores.reduce((a,b)=>a+b.last,0)/scores.length)+'٪':'—','میانگین آزمون'],['bookmarks',prompts.filter(p=>state.saved[p.i]).length,'پرامپت ذخیره‌شده']]
+const scores=Object.values(state.scores),stats=[['chapters',contentChapter.n,'فصل آموزشی'],['done',chapters.filter(c=>pct(c.parts)===100).length,'فصل تکمیل‌شده'],['chart',pct(parts)+'٪','پیشرفت دوره'],['assessments',parts.filter(p=>work.includes(p.key)&&state.read[p.key+'!']).length,'تمرین انجام‌شده'],['cap',scores.length?Math.round(scores.reduce((a,b)=>a+b.last,0)/scores.length)+'٪':'—','میانگین آزمون'],['bookmarks',prompts.filter(p=>state.saved[p.i]).length,'پرامپت ذخیره‌شده']]
 return `<section class="banner">${pic(chapters[0])}<div><small>${icon('cap')} دوره تربیت مربی کارآفرینی　 •　 ۱۲ ساعت</small><h1>از ایده تا کسب‌وکار <em>هوشمند</em></h1><p>کاربرد هوش مصنوعی در تربیت مربی کارآفرینی</p><div class="actions">${link(resume(),go()+icon('arrow'),'gold')}<span>${icon('user')} مدرس: ساناز شهرآئینی</span></div></div></section><section class="stats">${stats.map(([k,v,t])=>`<div><i>${icon(k)}</i><b>${fa(v)}</b><small>${t}</small></div>`).join('')}</section>`+roadmap()}
 
 // Workshops, assessment keys and teaching feedback
